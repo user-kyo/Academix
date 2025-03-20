@@ -90,7 +90,7 @@
                     }
                 }
                 .btn__login{
-                    background-color: $clr-green;
+                    background-color: #f79320;
                     color: $clr-light;
                     padding: 0.4rem;
                     font-size: 1.1rem;
@@ -99,7 +99,7 @@
                     transition: 0.3s ease;
 
                     &:hover{
-                        background-color: #1eab77;
+                        background-color: #ef8e20;
                         transition: 0.3s ease;
                     }
                 }
@@ -112,7 +112,7 @@
             }
         }
         &__btn{
-            background-color: $clr-green;
+            background-color: #f79320;
             padding: 0.7rem;
             border-radius: 2rem;
             a{

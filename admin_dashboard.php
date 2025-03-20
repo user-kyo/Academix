@@ -93,7 +93,7 @@ $message = isset($_GET['message']) ? $_GET['message'] : '';
         }
         .notification.show {
             display: block;
-            opacity: 1;
+            opacity: 1; 
         }
         .notification.hide {
             opacity: 0;

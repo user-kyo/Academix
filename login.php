@@ -311,7 +311,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <div class="login__left__wrapper">
                     <div class="login__left--header">
                         <div class="login__left__img">
-                            <img src="./dist/img/skooltech-logo.png" alt="">
+                            <img src="./dist/img/academix white logo.png" alt="">
                         </div>
                         <div class="login__left__title">
                             <h2>LOG IN</h2>
@@ -381,10 +381,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <div class="login__desc__wrapper">
                     <div class="login__desc__info">
                         <div class="login__desc__title">
-                            <h1 class="animated-text">Unlock your potential with SkoolTech</h1>
+                            <h1 class="animated-text">Unlock your potential with Academix</h1>
                         </div>
                         <div class="login__desc__text">
-                            <p>Join a community of learners and innovators. SkoolTech provides the tools, resources, and support you need to excel in your studies and beyond.</p>
+                            <p>Join a community of learners and innovators. Academix provides the tools, resources, and support you need to excel in your studies and beyond.</p>
                         </div>
                     </div>
                     <div class="login__desc__img">

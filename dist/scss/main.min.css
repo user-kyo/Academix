@@ -988,7 +988,7 @@ tr:hover td {
   font-weight: 500;
 }
 .login__left__signup a {
-  color: #20BA81;
+  color: #f79320;
   text-decoration: none;
   font-size: 1rem;
   font-weight: 500;
@@ -1012,7 +1012,7 @@ tr:hover td {
   background-color: white;
 }
 .login__left__form form .btn__login {
-  background-color: #20BA81;
+  background-color: #f79320;
   color: #ffffff;
   padding: 0.4rem;
   font-size: 1.1rem;
@@ -1021,7 +1021,7 @@ tr:hover td {
   transition: 0.3s ease;
 }
 .login__left__form form .btn__login:hover {
-  background-color: #1eab77;
+  background-color: #ef8e20;
   transition: 0.3s ease;
 }
 .login__left__form form label {
@@ -1031,7 +1031,7 @@ tr:hover td {
   display: flex;
 }
 .login__left__btn {
-  background-color: #20BA81;
+  background-color: #f79320;
   padding: 0.7rem;
   border-radius: 2rem;
 }
@@ -1117,7 +1117,7 @@ tr:hover td {
   font-weight: 500;
 }
 .signup__left__login a {
-  color: #20BA81;
+  color: #f79320;
   text-decoration: none;
   font-size: 1rem;
 }
@@ -1169,7 +1169,7 @@ tr:hover td {
   font-size: 16px;
 }
 .signup__left__details form .btn__signup {
-  background-color: #20BA81;
+  background-color: #f79320;
   color: #ffffff;
   cursor: pointer;
   font-weight: 600;
@@ -1180,7 +1180,7 @@ tr:hover td {
   transition: 0.3s ease;
 }
 .signup__left__btn {
-  background-color: #20BA81;
+  background-color: #f79320;
   padding: 0.7rem;
   border-radius: 2rem;
 }
