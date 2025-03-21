@@ -228,7 +228,7 @@ if ($notificationResult->num_rows > 0) {
             cursor: pointer;
             font-size: 16px;
             font-weight: bold;
-            color: #0866ff;
+            color: #f79320;
             border: 2px solid transparent;
             transition: background-color 0.3s, border-color 0.3s;
         }
