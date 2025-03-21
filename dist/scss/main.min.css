@@ -410,7 +410,7 @@ th, td {
 }
 
 th {
-  background-color: #0167d5;
+  background-color: #f79320;
   color: white;
 }
 
@@ -420,13 +420,13 @@ tr:nth-child(even) {
 }
 
 tr:hover {
-  background-color: #0056b3;
+  background-color: #ef8e20;
   color: white;
   transition: 0.1s ease;
 }
 
 tr:hover td {
-  background-color: #0056b3;
+  background-color: #ef8e20;
   color: white;
   transition: 0.1s ease;
 }
@@ -558,9 +558,7 @@ tr:hover td {
 .exam_details select {
   font-family: "Poppins", "sans-serif";
   font-size: 1rem;
-  -webkit-appearance: none;
-     -moz-appearance: none;
-          appearance: none;
+  appearance: none;
   cursor: pointer;
 }
 .exam_details br {
@@ -770,7 +768,7 @@ tr:hover td {
 
 .upload_btn {
   padding: 0.4rem 0.5rem;
-  background-color: #007bff;
+  background-color: #f79320;
   color: #ffffff;
   font-size: 12px;
   font-weight: 600;
@@ -781,9 +779,9 @@ tr:hover td {
   transition: 0.3s ease;
 }
 .upload_btn:hover {
-  border: 1px solid #2171CC;
+  border: 1px solid #ef8e20;
   background-color: #d5e8ff;
-  color: #2171CC;
+  color: #f79320;
   transition: 0.3s ease;
 }
 
@@ -819,7 +817,7 @@ tr:hover td {
   color: #666;
 }
 .quiz-list .quiz-item .quiz-start-btn {
-  background-color: #007bff;
+  background-color: #f79320;
   color: #fff;
   text-decoration: none;
   padding: 10px 15px;
@@ -828,7 +826,7 @@ tr:hover td {
   transition: background-color 0.3s ease;
 }
 .quiz-list .quiz-item .quiz-start-btn:hover {
-  background-color: #0271e8;
+  background-color: #ef8e20;
 }
 
 .exam-list {
@@ -863,7 +861,7 @@ tr:hover td {
   color: #666;
 }
 .exam-list .exam-item .exam-start-btn {
-  background-color: #007bff;
+  background-color: #f79320;
   color: #fff;
   text-decoration: none;
   padding: 10px 15px;
@@ -872,7 +870,7 @@ tr:hover td {
   transition: background-color 0.3s ease;
 }
 .exam-list .exam-item .exam-start-btn:hover {
-  background-color: #0271e8;
+  background-color: #ef8e20;
 }
 
 .feedback-wrapper {
@@ -883,7 +881,7 @@ tr:hover td {
 }
 .feedback-wrapper .message-icon {
   font-size: 24px;
-  background: #0866ff;
+  background: #f79320;
   color: #fff;
   border: none;
   border-radius: 50%;
@@ -893,7 +891,7 @@ tr:hover td {
   transition: background 0.3s ease, transform 0.3s ease;
 }
 .feedback-wrapper .message-icon:hover {
-  background: #064fca;
+  background: #ef8e20;
   transform: scale(1.1);
 }
 .feedback-wrapper .feedback-section {
@@ -920,7 +918,7 @@ tr:hover td {
   white-space: pre-line;
 }
 .feedback-wrapper .feedback-section strong {
-  color: #0866ff;
+  color: #f79320;
   font-weight: bold;
 }
 .feedback-wrapper .feedback-section.visible {
@@ -969,7 +967,6 @@ tr:hover td {
   font-size: 0.75em;
   position: relative;
   top: -15px;
-  -webkit-transition: 0.2s ease-out;
   transition: 0.2s ease-out;
 }
 .login__left__title h2 {
@@ -1317,7 +1314,7 @@ tr:hover td {
   color: #ffffff;
 }
 .header__wrapper .header__right .initials-bg {
-  background: #0866ff;
+  background: #f79320;
   padding: 0.4rem;
   border-radius: 2rem;
 }
@@ -1331,6 +1328,7 @@ tr:hover td {
   height: 100%;
   background-color: #263043;
   overflow-y: auto;
+  -webkit-transition: all 0.5s;
   transition: all 0.5s;
 }
 

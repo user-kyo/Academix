@@ -331,7 +331,7 @@ th, td {
 
 th {
     // background-color: #016bdc;
-    background-color: #0167d5;
+    background-color: $clr-orange;
     color: white; 
 }
 
@@ -341,13 +341,13 @@ tr:nth-child(even) {
 }
 
 tr:hover {
-    background-color: #0056b3; 
+    background-color: $hover; 
     color: white; 
     transition: 0.1s ease;
 }
 
 tr:hover td {
-    background-color: #0056b3; 
+    background-color: $hover; 
     color: white;
     transition: 0.1s ease;
 }
@@ -441,7 +441,6 @@ tr:hover td {
         text-align: center;
         font-size: 1rem;
         font-weight: bold;
-
         &.success {
             background-color: #d4edda;
             color: #155724;
@@ -736,7 +735,7 @@ tr:hover td {
 
 .upload_btn{
     padding: 0.4rem 0.5rem;
-    background-color: #007bff;
+    background-color: $clr-orange;
     color: $clr-light;
     font-size: 12px;
     font-weight: 600;
@@ -747,9 +746,9 @@ tr:hover td {
     transition: 0.3s ease;
 
     &:hover{
-        border: 1px solid $clr-secondary;
+        border: 1px solid $hover;
         background-color: #d5e8ff;
-        color: $clr-secondary;
+        color: $clr-orange;
         transition: 0.3s ease;
     }
 }
@@ -793,7 +792,7 @@ tr:hover td {
         }
 
         .quiz-start-btn {
-            background-color: #007bff;
+            background-color: $clr-orange;
             color: #fff;
             text-decoration: none;
             padding: 10px 15px;
@@ -802,7 +801,7 @@ tr:hover td {
             transition: background-color 0.3s ease;
 
             &:hover {
-                background-color: #0271e8;
+                background-color: $hover;
             }
         }
     }
@@ -848,7 +847,7 @@ tr:hover td {
 
         // Start Exam Button
         .exam-start-btn {
-            background-color: #007bff;
+            background-color: $clr-orange;
             color: #fff;
             text-decoration: none;
             padding: 10px 15px;
@@ -857,7 +856,7 @@ tr:hover td {
             transition: background-color 0.3s ease;
 
             &:hover {
-                background-color: #0271e8;
+                background-color: $hover;
 
             }
         }
@@ -872,7 +871,7 @@ tr:hover td {
   
     .message-icon {
       font-size: 24px;
-      background: #0866ff;
+      background: $clr-orange;
       color: #fff;
       border: none;
       border-radius: 50%;
@@ -882,7 +881,7 @@ tr:hover td {
       transition: background 0.3s ease, transform 0.3s ease;
   
       &:hover {
-        background: #064fca;
+        background: $hover;
         transform: scale(1.1);
       }
     }
@@ -914,7 +913,7 @@ tr:hover td {
       }
   
       strong {
-        color: #0866ff;
+        color: $clr-orange;
         font-weight: bold;
       }
   

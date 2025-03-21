@@ -322,7 +322,11 @@ if ($notificationResult->num_rows > 0) {
     <div id="sidenav">
         <div class="sidenav__wrapper">
             <div class="sidenav__img">
+<<<<<<< HEAD
                 <img src="./dist/img/skooltech-logo.png" alt="SkoolTech Logo">
+=======
+                <img src="./dist/img/academix white logo.png" alt="SkoolTech Logo">
+>>>>>>> 68086b1 (Roj Push 3/31/25)
             </div>
             <div class="sidenav-list">
                 <ul>

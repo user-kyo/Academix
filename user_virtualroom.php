@@ -123,14 +123,14 @@ if ($notificationResult->num_rows > 0) {
             color: #fff;
             border: 2px solid transparent;
             transition: background-color 0.3s, border-color 0.3s;
-            background-color: #007bff;
+            background-color: #f79320;
             border-radius: 5px;
             font-family:"Poppins","sans-serif";
         }
 
         .video-call-buttons button:hover {
-            color: #007bff;
-            border-color: #007bff;
+            color: #f79320;
+            border-color: #ef8e20;
             background-color: rgba(8, 102, 255, 0.1);
         }
 
@@ -230,7 +230,7 @@ if ($notificationResult->num_rows > 0) {
 
         .video-call-section input[type="text"]:focus {
             outline: none;
-            border-color: #007bff;
+            border-color: #f79320;
             box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
         }
 
@@ -304,7 +304,7 @@ if ($notificationResult->num_rows > 0) {
     <div id="sidenav">
         <div class="sidenav__wrapper">
             <div class="sidenav__img">
-                <img src="./dist/img/skooltech-logo.png" alt="SkoolTech Logo">
+                <img src="./dist/img/academix white logo.png" alt="SkoolTech Logo">
             </div>
             <div class="sidenav-list">
                 <ul>

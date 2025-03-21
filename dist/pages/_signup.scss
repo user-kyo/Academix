@@ -41,7 +41,7 @@
                 font-weight: 500;
             }
             a{
-                color: $clr-green;
+                color: $clr-orange;
                 text-decoration: none;
                 font-size: 1rem;
             }
@@ -100,7 +100,7 @@
                     }
                 }
                 .btn__signup{
-                    background-color: $clr-green;
+                    background-color: $clr-orange;
                     color: $clr-light;
                     cursor: pointer;
                     font-weight: 600;
@@ -115,7 +115,7 @@
         }
 
         &__btn{
-            background-color: $clr-green;
+            background-color: $clr-orange;
             padding: 0.7rem;
             border-radius: 2rem;
             a{

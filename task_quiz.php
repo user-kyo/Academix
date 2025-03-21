@@ -169,7 +169,7 @@ if ($notificationResult->num_rows > 0) {
     <div id="sidenav">
         <div class="sidenav__wrapper">
             <div class="sidenav__img">
-                <img src="./dist/img/skooltech-logo.png" alt="">
+                <img src="./dist/img/academix white logo.png" alt="">
             </div>
             <div class="sidenav-list">
                 <ul>
