@@ -111,9 +111,9 @@ $message = isset($message) ? $message : '';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - SkoolTech</title>
-    <link rel="stylesheet" href="./dist/scss/main.min.css">
-    <link rel="icon" href="./dist/img/skooltech-icon.png">
+    <title>Admin Dashboard - Academix</title>
+    <link rel="stylesheet" href="./dist/scss/main.css">
+    <link rel="icon" href="./dist/img/aca-icon.png">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
     <style>
         /* Style for the floating edit modal */
@@ -215,7 +215,7 @@ $message = isset($message) ? $message : '';
         <div id="sidenav">
             <div class="sidenav__wrapper">
                 <div class="sidenav__img">
-                    <img src="./dist/img/skooltech-logo.png" alt="">
+                <img src="./dist/img/academix white logo.png" alt="Academix Logo">
                 </div>
                 <div class="sidenav-list">
                     <ul>
@@ -243,7 +243,7 @@ $message = isset($message) ? $message : '';
                             </a>
                             <ul class="dropdown-content">
                                 <li><a href="./admin_analysis.php">Analysis</a></li>
-                                <li><a href="./admin_assignments.php">Ass Results</a></li>
+                                <li><a href="./admin_assignments.php">Ass. Results</a></li>
                             </ul>
                         </li>
 
@@ -255,83 +255,86 @@ $message = isset($message) ? $message : '';
             </div>
         </div>
 
-        <main class="main-container">
+        <main class="main-container students-container">
             <div class="notification <?php echo htmlspecialchars($status); ?> <?php echo $status ? 'show' : ''; ?>" id="notification">
                 <?php echo htmlspecialchars($message); ?>
             </div>
-
-            <h2>Class List</h2>
-            <h2>Number of Students <?php echo $result_students->num_rows; ?></h2>
-            <div class="search-bar">
-                <input type="text" class="search-input" id="searchInput" placeholder="Search by Name or Username...">
-                <button onclick="document.getElementById('addStudentModal').style.display='block'">Add New Student</button>
+            <div class="item-container first-m">
+                <h2>Class List</h2>
+                <h2>Number of Students: <?php echo $result_students->num_rows; ?></h2>
             </div>
+            <div class="item-container">
+                <div class="search-bar">
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search by Name or Username...">
+                    <button onclick="document.getElementById('addStudentModal').style.display='block'">Add New Student</button>
+                </div>
 
-            <!-- Add Student Modal (Floating) -->
-            <div id="addStudentModal" style="display:none;">
-                <h3>Add Student</h3>
-                <form method="POST">
-                    <label for="student_number">Student Number:</label><br>
-                    <input type="text" name="student_number" required><br>
-                    <label for="username">Username:</label><br>
-                    <input type="text" name="username" required><br>
-                    <label for="name">Name:</label><br>
-                    <input type="text" name="name" required><br>
-                    <label for="password">Password:</label><br>
-                    <input type="password" name="password" required><br>
-                    <button onclick="document.getElementById('addStudentModal').style.display='none'">Cancel</button>
-                    <button type="submit" name="add_student">Add Student</button>
-                </form>
-            </div>
-
-            <!-- Edit Student Modal -->
-            <div id="editStudentModal" class="overlay">
-                <div class="modal-content">
-                    <h3>Edit Student</h3>
-                    <form id="editStudentForm">
-                        <input type="hidden" name="student_id" id="edit_student_id">
+                <!-- Add Student Modal (Floating) -->
+                <div id="addStudentModal" style="display:none;">
+                    <h3>Add Student</h3>
+                    <form method="POST">
                         <label for="student_number">Student Number:</label><br>
-                        <input type="text" name="student_number" id="edit_student_number" required><br>
+                        <input type="text" name="student_number" required><br>
                         <label for="username">Username:</label><br>
-                        <input type="text" name="username" id="edit_username" required><br>
+                        <input type="text" name="username" required><br>
                         <label for="name">Name:</label><br>
-                        <input type="text" name="name" id="edit_name" required><br>
-                        <label for="password">Password (optional):</label><br>
-                        <input type="password" name="password" id="edit_password"><br>
-                        <button onclick="closeEditModal()">Cancel</button>
-                        <button type="submit" name="edit_student">Save Changes</button>
+                        <input type="text" name="name" required><br>
+                        <label for="password">Password:</label><br>
+                        <input type="password" name="password" required><br>
+                        <button onclick="document.getElementById('addStudentModal').style.display='none'">Cancel</button>
+                        <button type="submit" name="add_student">Add Student</button>
                     </form>
                 </div>
-            </div>
 
-            <!-- Students Table -->
-            <table>
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>Student Number</th>
-                        <th>Username</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody id="studentsTable">
-                    <?php
-                    if ($result_students->num_rows > 0) {
-                        while ($row = $result_students->fetch_assoc()) {
-                            echo "<tr>";
-                            echo "<td>" . htmlspecialchars($row['name']) . "</td>";
-                            echo "<td>" . htmlspecialchars($row['student_number']) . "</td>";
-                            echo "<td>" . htmlspecialchars($row['username']) . "</td>";
-                            echo "<td>
-                                    <button onclick=\"openEditModal(" . $row['id'] . ", '" . $row['student_number'] . "', '" . $row['username'] . "', '" . $row['name'] . "')\">Edit</button>
-                                    <a class='delete_btn' href='?delete_id=" . $row['id'] . "' onclick='return confirm(\"Are you sure?\")'>Delete</a>
-                                  </td>";
-                            echo "</tr>";
+                <!-- Edit Student Modal -->
+                <div id="editStudentModal" class="overlay">
+                    <div class="modal-content">
+                        <h3>Edit Student</h3>
+                        <form id="editStudentForm">
+                            <input type="hidden" name="student_id" id="edit_student_id">
+                            <label for="student_number">Student Number:</label><br>
+                            <input type="text" name="student_number" id="edit_student_number" required><br>
+                            <label for="username">Username:</label><br>
+                            <input type="text" name="username" id="edit_username" required><br>
+                            <label for="name">Name:</label><br>
+                            <input type="text" name="name" id="edit_name" required><br>
+                            <label for="password">Password (optional):</label><br>
+                            <input type="password" name="password" id="edit_password"><br>
+                            <button onclick="closeEditModal()">Cancel</button>
+                            <button type="submit" name="edit_student">Save Changes</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Students Table -->
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Student Number</th>
+                            <th>Username</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTable">
+                        <?php
+                        if ($result_students->num_rows > 0) {
+                            while ($row = $result_students->fetch_assoc()) {
+                                echo "<tr>";
+                                echo "<td>" . htmlspecialchars($row['name']) . "</td>";
+                                echo "<td>" . htmlspecialchars($row['student_number']) . "</td>";
+                                echo "<td>" . htmlspecialchars($row['username']) . "</td>";
+                                echo "<td>
+                                        <button onclick=\"openEditModal(" . $row['id'] . ", '" . $row['student_number'] . "', '" . $row['username'] . "', '" . $row['name'] . "')\">Edit</button>
+                                        <a class='delete_btn' href='?delete_id=" . $row['id'] . "' onclick='return confirm(\"Are you sure?\")'>Delete</a>
+                                    </td>";
+                                echo "</tr>";
+                            }
                         }
-                    }
-                    ?>
-                </tbody>
-            </table>
+                        ?>
+                    </tbody>
+                </table>
+            </div>
         </main>
     </div>
 

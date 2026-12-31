@@ -139,7 +139,7 @@ if ($notificationResult->num_rows > 0) {
     <title>Assignments</title>
     <link rel="stylesheet" href="./dist/scss/main.min.css">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
-    <link rel="icon" href="./dist/img/skooltech-icon.png">
+    <link rel="icon" href="./dist/img/aca-icon.png">
 
 
     <style>
@@ -263,7 +263,7 @@ if ($notificationResult->num_rows > 0) {
                 <div class="dashboard__banner__wrapper">
                     <div class="dashboard__banner__text">
                         <h2>Assignments</h2>
-                        <p>Welcome to SkoolTech's Assignment Portal! Easily access, complete, and submit your assignments, track your progress, and receive instant feedback—all in one place to enhance your learning experience.</p>
+                        <p>Welcome to Academix's Assignment Portal! Easily access, complete, and submit your assignments, track your progress, and receive instant feedback—all in one place to enhance your learning experience.</p>
                     </div>
                 </div>
             </div>

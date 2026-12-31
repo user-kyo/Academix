@@ -130,9 +130,9 @@ foreach ($student_results as $row) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - SkoolTech</title>
-    <link rel="stylesheet" href="./dist/scss/main.min.css">
-    <link rel="icon" href="./dist/img/skooltech-icon.png">
+    <title>Admin Dashboard - Academix</title>
+    <link rel="stylesheet" href="./dist/scss/main.css">
+    <link rel="icon" href="./dist/img/aca-icon.png">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
@@ -169,7 +169,7 @@ foreach ($student_results as $row) {
         <div id="sidenav">
             <div class="sidenav__wrapper">
                 <div class="sidenav__img">
-                    <img src="./dist/img/skooltech-logo.png" alt="">
+                <img src="./dist/img/academix white logo.png" alt="Academix Logo">
                 </div>
                 <div class="sidenav-list">
                     <ul>
@@ -197,7 +197,7 @@ foreach ($student_results as $row) {
                             </a>
                             <ul class="dropdown-content">
                                 <li><a href="./admin_analysis.php">Analysis</a></li>
-                                <li><a href="./admin_assignments.php">Ass Results</a></li>
+                                <li><a href="./admin_assignments.php">Ass. Results</a></li>
                             </ul>
                         </li>
 
@@ -209,163 +209,169 @@ foreach ($student_results as $row) {
             </div>
         </div>
 
-        <main class="main-container">
-        <h2>Average Grade Analysis</h2>
-<table border="1">
-    <tr>
-        <th>Student Number</th>
-        <th>Student Name</th>
-        <th>English GWA</th>
-        <th>Math GWA</th>
-        <th>Science GWA</th>
-        <th>Total GWA</th>
-    </tr>
-    <?php
-    // Sort by numeric part of student number
-    usort($student_results, function ($a, $b) {
-        // Extract numeric part from 'STU001', 'STU002', etc.
-        $numA = (int) preg_replace('/[^0-9]/', '', $a['student_number']);
-        $numB = (int) preg_replace('/[^0-9]/', '', $b['student_number']);
-        return $numA - $numB;
-    });
+        <main class="main-container analysis-container">
+            <!-- Table for Average Grade Analysis -->
+            <div class="item-container first-m">
+                <h2>Average Grade Analysis</h2>
+                <table border="1">
+                    <tr>
+                        <th>Student Number</th>
+                        <th>Student Name</th>
+                        <th>English GWA</th>
+                        <th>Math GWA</th>
+                        <th>Science GWA</th>
+                        <th>Total GWA</th>
+                    </tr>
+                    <?php
+                    // Sort by numeric part of student number
+                    usort($student_results, function ($a, $b) {
+                        // Extract numeric part from 'STU001', 'STU002', etc.
+                        $numA = (int) preg_replace('/[^0-9]/', '', $a['student_number']);
+                        $numB = (int) preg_replace('/[^0-9]/', '', $b['student_number']);
+                        return $numA - $numB;
+                    });
 
-    // Display the sorted results
-    if (count($student_results) > 0) {
-        foreach ($student_results as $row) {
-            echo "<tr>
-                <td>{$row['student_number']}</td>
-                <td>{$row['name']}</td>
-                <td>{$row['english_gwa']}</td>
-                <td>{$row['math_gwa']}</td>
-                <td>{$row['science_gwa']}</td>
-                <td>{$row['total_gwa']}</td>
-            </tr>";
-        }
-    }
-    ?>
-</table>
-
-
-            <!-- Graph for Average Grade Analysis -->
-            <canvas id="averageGradeChart" width="40" height="10"></canvas>
-            <script>
-                const ctxAvg = document.getElementById('averageGradeChart').getContext('2d');
-                const averageGradeChart = new Chart(ctxAvg, {
-                    type: 'bar',
-                    data: {
-                        labels: <?php echo json_encode(array_column($student_results, 'name')); ?>,
-                        datasets: [{
-                            label: 'Total GWA',
-                            data: <?php echo json_encode(array_column($student_results, 'total_gwa')); ?>,
-                            backgroundColor: 'rgba(54, 162, 235, 0.2)',
-                            borderColor: 'rgba(54, 162, 235, 1)',
-                            borderWidth: 1
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        scales: {
-                            y: {
-                                beginAtZero: true,
-                                max: 100
-                            }
+                    // Display the sorted results
+                    if (count($student_results) > 0) {
+                        foreach ($student_results as $row) {
+                            echo "<tr>
+                                <td>{$row['student_number']}</td>
+                                <td>{$row['name']}</td>
+                                <td>{$row['english_gwa']}</td>
+                                <td>{$row['math_gwa']}</td>
+                                <td>{$row['science_gwa']}</td>
+                                <td>{$row['total_gwa']}</td>
+                            </tr>";
                         }
                     }
-                });
-            </script>
-
-            <br>
-            <h2>Grade Distribution</h2>
-            <table border="1">
-                <tr>
-                    <th>A</th>
-                    <th>B</th>
-                    <th>C</th>
-                    <th>D</th>
-                    <th>F</th>
-                </tr>
-                <tr>
-                    <td><?php echo $gradeDistribution['A']; ?></td>
-                    <td><?php echo $gradeDistribution['B']; ?></td>
-                    <td><?php echo $gradeDistribution['C']; ?></td>
-                    <td><?php echo $gradeDistribution['D']; ?></td>
-                    <td><?php echo $gradeDistribution['F']; ?></td>
-                </tr>
-            </table>
-
-            <!-- Graph for Grade Distribution -->
-            <canvas id="gradeDistributionChart" width="40" height="10"></canvas>
-            <script>
-                const ctxGradeDist = document.getElementById('gradeDistributionChart').getContext('2d');
-                const gradeDistributionChart = new Chart(ctxGradeDist, {
-                    type: 'bar',
-                    data: {
-                        labels: ['A', 'B', 'C', 'D', 'F'],
-                        datasets: [{
-                            label: 'Number of Students',
-                            data: <?php echo json_encode(array_values($gradeDistribution)); ?>,
-                            backgroundColor: ['rgba(75, 192, 192, 0.2)', 'rgba(153, 102, 255, 0.2)', 'rgba(255, 159, 64, 0.2)', 'rgba(54, 162, 235, 0.2)', 'rgba(255, 99, 132, 0.2)'],
-                            borderColor: ['rgba(75, 192, 192, 1)', 'rgba(153, 102, 255, 1)', 'rgba(255, 159, 64, 1)', 'rgba(54, 162, 235, 1)', 'rgba(255, 99, 132, 1)'],
-                            borderWidth: 1
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        scales: {
-                            y: {
-                                beginAtZero: true
-                            }
-                        }
-                    }
-                });
-            </script>
-
-    <br>
-    <h2>Gamification</h2>
-            <table border="1">
-                <tr>
-                    <th>Rank</th>
-                    <th>Student Name</th>
-                    <th>Total GWA</th>
-                </tr>
-
-                <?php
-                $rank = 1;
-                foreach ($ranked_results as $result) {
-                    echo "<tr>
-                        <td>{$rank}</td>
-                        <td>{$result['name']}</td>
-                        <td>{$result['gwa']}</td>
-                    </tr>";
-                    $rank++;
-                }
-                ?>
-            </table>
-
-            <!-- Graph for Ranking -->
-            <div style="display: flex; justify-content: center; align-items: center; width: 100%;">
-                <canvas id="rankingChart" width="400" height="200" style="display: block; margin: 0 auto;"></canvas>
+                    ?>
+                </table>
             </div>
-            
-            <script src="./dist/js/dropdown.js"></script>
-            <script>
-                const ctxRank = document.getElementById('rankingChart').getContext('2d');
-                const rankingChart = new Chart(ctxRank, {
-                    type: 'pie',
-                    data: {
-                        labels: <?php echo json_encode(array_column($ranked_results, 'name')); ?>,
-                        datasets: [{
-                            data: <?php echo json_encode(array_column($ranked_results, 'gwa')); ?>,
-                            backgroundColor: ['rgba(255, 99, 132, 0.2)', 'rgba(75, 192, 192, 0.2)', 'rgba(153, 102, 255, 0.2)', 'rgba(255, 159, 64, 0.2)'],
-                            borderColor: ['rgba(255, 99, 132, 1)', 'rgba(75, 192, 192, 1)', 'rgba(153, 102, 255, 1)', 'rgba(255, 159, 64, 1)'],
-                            borderWidth: 1
-                        }]
-                    },
-                    options: {
-                        responsive: true
-                    }
-                });
-            </script>
+            <!-- Graph for Average Grade Analysis -->
+            <div class="item-container">
+               <canvas id="averageGradeChart" width="40" height="10"></canvas>
+                    <script>
+                        const ctxAvg = document.getElementById('averageGradeChart').getContext('2d');
+                        const averageGradeChart = new Chart(ctxAvg, {
+                            type: 'bar',
+                            data: {
+                                labels: <?php echo json_encode(array_column($student_results, 'name')); ?>,
+                                datasets: [{
+                                    label: 'Total GWA',
+                                    data: <?php echo json_encode(array_column($student_results, 'total_gwa')); ?>,
+                                    backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                                    borderColor: 'rgba(54, 162, 235, 1)',
+                                    borderWidth: 1
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                scales: {
+                                    y: {
+                                        beginAtZero: true,
+                                        max: 100
+                                    }
+                                }
+                            }
+                        });
+                    </script> 
+            </div>
+            <!-- Table for Grade Distribution -->
+            <div class="item-container">
+                <h2>Grade Distribution</h2>
+                <table border="1">
+                    <tr>
+                        <th>A</th>
+                        <th>B</th>
+                        <th>C</th>
+                        <th>D</th>
+                        <th>F</th>
+                    </tr>
+                    <tr>
+                        <td><?php echo $gradeDistribution['A']; ?></td>
+                        <td><?php echo $gradeDistribution['B']; ?></td>
+                        <td><?php echo $gradeDistribution['C']; ?></td>
+                        <td><?php echo $gradeDistribution['D']; ?></td>
+                        <td><?php echo $gradeDistribution['F']; ?></td>
+                    </tr>
+                </table>
+            </div>
+            <!-- Graph for Grade Distribution -->
+            <div class="item-container">
+                <canvas id="gradeDistributionChart" width="40" height="10"></canvas>
+                    <script>
+                        const ctxGradeDist = document.getElementById('gradeDistributionChart').getContext('2d');
+                        const gradeDistributionChart = new Chart(ctxGradeDist, {
+                            type: 'bar',
+                            data: {
+                                labels: ['A', 'B', 'C', 'D', 'F'],
+                                datasets: [{
+                                    label: 'Number of Students',
+                                    data: <?php echo json_encode(array_values($gradeDistribution)); ?>,
+                                    backgroundColor: ['rgba(75, 192, 192, 0.2)', 'rgba(153, 102, 255, 0.2)', 'rgba(255, 159, 64, 0.2)', 'rgba(54, 162, 235, 0.2)', 'rgba(255, 99, 132, 0.2)'],
+                                    borderColor: ['rgba(75, 192, 192, 1)', 'rgba(153, 102, 255, 1)', 'rgba(255, 159, 64, 1)', 'rgba(54, 162, 235, 1)', 'rgba(255, 99, 132, 1)'],
+                                    borderWidth: 1
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                scales: {
+                                    y: {
+                                        beginAtZero: true
+                                    }
+                                }
+                            }
+                        });
+                    </script>                
+            </div>
+             <!-- Graph for Grade Distribution -->
+            <div class="item-container">
+                <h2>Gamification</h2>
+                    <table border="1">
+                        <tr>
+                            <th>Rank</th>
+                            <th>Student Name</th>
+                            <th>Total GWA</th>
+                        </tr>
+
+                        <?php
+                        $rank = 1;
+                        foreach ($ranked_results as $result) {
+                            echo "<tr>
+                                <td>{$rank}</td>
+                                <td>{$result['name']}</td>
+                                <td>{$result['gwa']}</td>
+                            </tr>";
+                            $rank++;
+                        }
+                        ?>
+                    </table>
+            </div>
+            <!-- Graph for Ranking -->
+            <!-- <div class="item-container">
+                <div style="display: flex; justify-content: center; align-items: center; width: 100%;">
+                    <canvas id="rankingChart" width="400" height="200" style="display: block; margin: 0 auto;"></canvas>
+                </div>        
+                <script src="./dist/js/dropdown.js"></script>
+                <script>
+                    const ctxRank = document.getElementById('rankingChart').getContext('2d');
+                    const rankingChart = new Chart(ctxRank, {
+                        type: 'pie',
+                        data: {
+                            labels: <?php echo json_encode(array_column($ranked_results, 'name')); ?>,
+                            datasets: [{
+                                data: <?php echo json_encode(array_column($ranked_results, 'gwa')); ?>,
+                                backgroundColor: ['rgba(255, 99, 132, 0.2)', 'rgba(75, 192, 192, 0.2)', 'rgba(153, 102, 255, 0.2)', 'rgba(255, 159, 64, 0.2)'],
+                                borderColor: ['rgba(255, 99, 132, 1)', 'rgba(75, 192, 192, 1)', 'rgba(153, 102, 255, 1)', 'rgba(255, 159, 64, 1)'],
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true
+                        }
+                    });
+                </script>    
+            </div> -->
         </main>
     </div>
 </body>

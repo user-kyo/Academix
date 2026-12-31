@@ -16,7 +16,7 @@ $dbname = "skooltech";
 $conn = new mysqli($servername, $username, $password, $dbname);
 
 // Check connection
-if ($conn->connect_error) {
+if ($conn->connect_error) { 
     die("Connection failed: " . $conn->connect_error);
 }
 
@@ -69,14 +69,16 @@ $message = isset($_GET['message']) ? $_GET['message'] : '';
 
 <!DOCTYPE html>
 <html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - SkoolTech</title>
-    <link rel="stylesheet" href="./dist/scss/main.min.css">
-    <link rel="icon" href="./dist/img/skooltech-icon.png">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Dashboard - Academix</title>
+    <link rel="stylesheet" href="./dist/scss/main.css" />
+    <link rel="icon" href="./dist/img/aca-icon.png" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
     <style>
         .notification {
             display: none;
@@ -93,19 +95,19 @@ $message = isset($_GET['message']) ? $_GET['message'] : '';
         }
         .notification.show {
             display: block;
-            opacity: 1; 
+            opacity: 1;
         }
         .notification.hide {
             opacity: 0;
         }
-
         .table-container {
-    height: 25rem; /* Fixed height for the table container */
-    overflow-y: auto; /* Enable vertical scrolling */
-    overflow-x: hidden; /* Optional: disable horizontal scrolling */
-}
+            height: 25rem;
+            overflow-y: auto; 
+            overflow-x: hidden; 
+        }
     </style>
 </head>
+
 <body>
     <div class="grid-container">
         <div class="header">
@@ -117,7 +119,7 @@ $message = isset($_GET['message']) ? $_GET['message'] : '';
         <div id="sidenav">
             <div class="sidenav__wrapper">
                 <div class="sidenav__img">
-                    <img src="./dist/img/skooltech-logo.png" alt="">
+                <img src="./dist/img/academix white logo.png" alt="Academix Logo">
                 </div>
                 <div class="sidenav-list">
                     <ul>
@@ -145,7 +147,7 @@ $message = isset($_GET['message']) ? $_GET['message'] : '';
                             </a>
                             <ul class="dropdown-content">
                                 <li><a href="./admin_analysis.php">Analysis</a></li>
-                                <li><a href="./admin_assignments.php">Ass Results</a></li>
+                                <li><a href="./admin_assignments.php">Ass. Results</a></li>
                             </ul>
                         </li>
 
@@ -157,7 +159,7 @@ $message = isset($_GET['message']) ? $_GET['message'] : '';
             </div>
         </div>
 
-        <main class="main-container">
+        <main class="main-container dashboard-container">
             <div class="notification <?php echo htmlspecialchars($status); ?> <?php echo $status ? 'show' : ''; ?>" id="notification">
                 <?php echo htmlspecialchars($message); ?>
             </div>
@@ -189,224 +191,226 @@ $message = isset($_GET['message']) ? $_GET['message'] : '';
             </div>
 
             <!-- Quiz Results Table -->
-            <h2>Quiz Results</h2>
-            <div class="table-container">
-    <table border="1">
-        <tr>
-            <th>Student Number</th>
-            <th>Username</th>
-            <th>Name</th>
-            <th>Quiz Title</th>
-            <th>Subject</th>
-            <th>Score</th>
-        </tr>
-        <?php
-        $studentNamesQuiz = [];
-        $quizScores = [];
-        if ($result_results->num_rows > 0) {
-            while ($row = $result_results->fetch_assoc()) {
-                echo "<tr>";
-                echo "<td>" . htmlspecialchars($row['student_number']) . "</td>";
-                echo "<td>" . htmlspecialchars($row['username']) . "</td>";
-                echo "<td>" . htmlspecialchars($row['name']) . "</td>";
-                echo "<td>" . htmlspecialchars($row['quiz_title']) . "</td>";
-                echo "<td>" . htmlspecialchars($row['subject']) . "</td>";
-                echo "<td>" . htmlspecialchars($row['score']) . "%</td>";
-                echo "</tr>";
+            <div class="item-container">
+                <h2>Quiz Results</h2>
+                <div class="table-container">
+                    <table border="1">
+                        <tr>
+                            <th>Student Number</th>
+                            <th>Username</th>
+                            <th>Name</th>
+                            <th>Quiz Title</th>
+                            <th>Subject</th>
+                            <th>Score</th>
+                        </tr>
+                        <?php
+                        $studentNamesQuiz = [];
+                        $quizScores = [];
+                        if ($result_results->num_rows > 0) {
+                            while ($row = $result_results->fetch_assoc()) {
+                                echo "<tr>";
+                                echo "<td>" . htmlspecialchars($row['student_number']) . "</td>";
+                                echo "<td>" . htmlspecialchars($row['username']) . "</td>";
+                                echo "<td>" . htmlspecialchars($row['name']) . "</td>";
+                                echo "<td>" . htmlspecialchars($row['quiz_title']) . "</td>";
+                                echo "<td>" . htmlspecialchars($row['subject']) . "</td>";
+                                echo "<td>" . number_format($row['score'], 2) . "%</td>";
+                                echo "</tr>";
 
-                $studentNamesQuiz[] = htmlspecialchars($row['name']);
-                $quizScores[] = htmlspecialchars($row['score']);
-            }
-        } else {
-            echo "<tr><td colspan='6'>No quiz results found</td></tr>";
-        }
-        $studentNamesQuizJson = json_encode($studentNamesQuiz);
-        $quizScoresJson = json_encode($quizScores);
-        ?>
-    </table>
-</div>
-
-
-            <br>
-            <!-- Create a chart for Quiz -->
-            <h3>Performance Chart (Quiz Scores)</h3>
-            <canvas id="quizChart" width="40" height="10"></canvas>
-
-            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-            <script>
-                var studentNamesQuiz = <?php echo $studentNamesQuizJson; ?>;
-                var quizScores = <?php echo $quizScoresJson; ?>;
-
-                var ctx = document.getElementById('quizChart').getContext('2d');
-                var chart = new Chart(ctx, {
-                    type: 'bar',
-                    data: {
-                        labels: studentNamesQuiz,
-                        datasets: [{
-                            label: 'Quiz Scores',
-                            data: quizScores,
-                            backgroundColor: 'rgba(0, 123, 255, 0.5)',
-                            borderColor: 'rgba(0, 123, 255, 1)',
-                            borderWidth: 1
-                        }]
-                    },
-                    options: {
-                        scales: {
-                            y: {
-                                beginAtZero: true
+                                $studentNamesQuiz[] = htmlspecialchars($row['name']);
+                                $quizScores[] = (float) $row['score'];
                             }
+                        } else {
+                            echo "<tr><td colspan='6'>No quiz results found</td></tr>";
                         }
-                    }
-                });
-            </script>
-
-            <!-- Exam Results Table -->
-            <h2>Exam Results</h2>
-            <div class="table-container">
-            <table border="1">
-                <tr>
-                    <th>Student Number</th>
-                    <th>Username</th>
-                    <th>Name</th>
-                    <th>Exam Title</th>
-                    <th>Subject</th>
-                    <th>Score</th>
-                </tr>
-                <?php
-                $studentNamesExam = [];
-                $examScores = [];
-                if ($result_exam_results->num_rows > 0) {
-                    while ($row = $result_exam_results->fetch_assoc()) {
-                        echo "<tr>";
-                        echo "<td>" . htmlspecialchars($row['student_number']) . "</td>";
-                        echo "<td>" . htmlspecialchars($row['username']) . "</td>";
-                        echo "<td>" . htmlspecialchars($row['name']) . "</td>";
-                        echo "<td>" . htmlspecialchars($row['exam_title']) . "</td>";
-                        echo "<td>" . htmlspecialchars($row['subject']) . "</td>";
-                        echo "<td>" . htmlspecialchars($row['score']) . "%</td>";
-                        echo "</tr>";
-
-                        $studentNamesExam[] = htmlspecialchars($row['name']);
-                        $examScores[] = htmlspecialchars($row['score']);
-                    }
-                } else {
-                    echo "<tr><td colspan='6'>No exam results found</td></tr>";
-                }
-                $studentNamesExamJson = json_encode($studentNamesExam);
-                $examScoresJson = json_encode($examScores);
-                ?>
-
-            </table>
-        </div>
-            <br>
-            <!-- Create a chart for Exam -->
-            <h3>Performance Chart (Exam Scores)</h3>
-            <canvas id="examChart" width="40" height="10"></canvas>
-
-            <script>
-                var studentNamesExam = <?php echo $studentNamesExamJson; ?>;
-                var examScores = <?php echo $examScoresJson; ?>;
-
-                var ctx = document.getElementById('examChart').getContext('2d');
-                var chart = new Chart(ctx, {
-                    type: 'bar',
-                    data: {
-                        labels: studentNamesExam,
-                        datasets: [{
-                            label: 'Exam Scores',
-                            data: examScores,
-                            backgroundColor: 'rgba(255, 99, 132, 0.5)',
-                            borderColor: 'rgba(255, 99, 132, 1)',
-                            borderWidth: 1
-                        }]
-                    },
-                    options: {
-                        scales: {
-                            y: {
-                                beginAtZero: true
-                            }
-                        }
-                    }
-                });
-            </script>
-
-            <!-- Assignment Results Table -->
-            <h2>Assignment Results</h2>
-        <div class="table-container">
-            <table border="1">
-                <tr>
-                    <th>Student Number</th>
-                    <th>Username</th>
-                    <th>Name</th>
-                    <th>Assignment Title</th>
-                    <th>Subject</th>
-                    <th>Score</th>
-                </tr>
-                <?php
-                $studentNamesAssignment = [];
-                $assignmentScores = [];
-                if ($result_assignment_results->num_rows > 0) {
-                    while ($row = $result_assignment_results->fetch_assoc()) {
-                        echo "<tr>";
-                        echo "<td>" . htmlspecialchars($row['student_number']) . "</td>";
-                        echo "<td>" . htmlspecialchars($row['username']) . "</td>";
-                        echo "<td>" . htmlspecialchars($row['name']) . "</td>";
-                        echo "<td>" . htmlspecialchars($row['assignment_title']) . "</td>";
-                        echo "<td>" . htmlspecialchars($row['subject']) . "</td>";
-                        echo "<td>" . htmlspecialchars($row['score']) . "%</td>";
-                        echo "</tr>";
-
-                        $studentNamesAssignment[] = htmlspecialchars($row['name']);
-                        $assignmentScores[] = htmlspecialchars($row['score']);
-                    }
-                } else {
-                    echo "<tr><td colspan='6'>No assignment results found</td></tr>";
-                }
-                $studentNamesAssignmentJson = json_encode($studentNamesAssignment);
-                $assignmentScoresJson = json_encode($assignmentScores);
-                ?>
-
-            </table>
+                        $studentNamesQuizJson = json_encode($studentNamesQuiz);
+                        $quizScoresJson = json_encode($quizScores);
+                        ?>
+                    </table>
+                </div>
             </div>
+            <!-- Create a chart for Quiz -->
+            <div class="item-container">
+                <h3>Performance Chart (Quiz Scores)</h3>
+                <canvas id="quizChart" width="40" height="10"></canvas>
 
-            <!-- Create a chart for Assignment -->
-            <br>
-            <h3>Performance Chart (Assignment Scores)</h3>
-            <canvas id="assignmentChart" width="40" height="10"></canvas>
-            
-            <script src="./dist/js/dropdown.js"></script>   
-            <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+                <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+                <script>
+                    var studentNamesQuiz = <?php echo $studentNamesQuizJson; ?>;
+                    var quizScores = <?php echo $quizScoresJson; ?>;
 
-            <script>
-                var studentNamesAssignment = <?php echo $studentNamesAssignmentJson; ?>;
-                var assignmentScores = <?php echo $assignmentScoresJson; ?>;
-
-                var ctx = document.getElementById('assignmentChart').getContext('2d');
-                var chart = new Chart(ctx, {
-                    type: 'bar',
-                    data: {
-                        labels: studentNamesAssignment,
-                        datasets: [{
-                            label: 'Assignment Scores',
-                            data: assignmentScores,
-                            backgroundColor: 'rgba(75, 192, 192, 0.5)',
-                            borderColor: 'rgba(75, 192, 192, 1)',
-                            borderWidth: 1
-                        }]
-                    },
-                    options: {
-                        scales: {
-                            y: {
-                                beginAtZero: true
+                    var ctx = document.getElementById('quizChart').getContext('2d');
+                    var chart = new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: studentNamesQuiz,
+                            datasets: [{
+                                label: 'Quiz Scores',
+                                data: quizScores,
+                                backgroundColor: 'rgba(0, 123, 255, 0.5)',
+                                borderColor: 'rgba(0, 123, 255, 1)',
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            scales: {
+                                y: {
+                                    beginAtZero: true
+                                }
                             }
                         }
-                    }
-                });
-            </script>
+                    });
+                </script>
+            </div>
+            <!-- Exam Results Table -->
+            <div class="item-container">
+                <h2>Exam Results</h2>
+                <div class="table-container">
+                    <table border="1">
+                        <tr>
+                            <th>Student Number</th>
+                            <th>Username</th>
+                            <th>Name</th>
+                            <th>Exam Title</th>
+                            <th>Subject</th>
+                            <th>Score</th>
+                        </tr>
+                        <?php
+                        $studentNamesExam = [];
+                        $examScores = [];
+                        if ($result_exam_results->num_rows > 0) {
+                            while ($row = $result_exam_results->fetch_assoc()) {
+                                echo "<tr>";
+                                echo "<td>" . htmlspecialchars($row['student_number']) . "</td>";
+                                echo "<td>" . htmlspecialchars($row['username']) . "</td>";
+                                echo "<td>" . htmlspecialchars($row['name']) . "</td>";
+                                echo "<td>" . htmlspecialchars($row['exam_title']) . "</td>";
+                                echo "<td>" . htmlspecialchars($row['subject']) . "</td>";
+                                echo "<td>" . number_format($row['score'], 2) . "%</td>";
+                                echo "</tr>";
 
-    <script>
-    AOS.init();
-    </script>
+                                $studentNamesExam[] = htmlspecialchars($row['name']);
+                                $examScores[] = (float) $row['score'];
+                            }
+                        } else {
+                            echo "<tr><td colspan='6'>No exam results found</td></tr>";
+                        }
+                        $studentNamesExamJson = json_encode($studentNamesExam);
+                        $examScoresJson = json_encode($examScores);
+                        ?>
+                    </table>
+                </div>
+            </div>
+            <!-- Create a chart for Exam -->
+            <div class="item-container">
+                <h3>Performance Chart (Exam Scores)</h3>
+                    <canvas id="examChart" width="40" height="10"></canvas>
+                    <script>
+                        var studentNamesExam = <?php echo $studentNamesExamJson; ?>;
+                        var examScores = <?php echo $examScoresJson; ?>;
+
+                        var ctx = document.getElementById('examChart').getContext('2d');
+                        var chart = new Chart(ctx, {
+                            type: 'bar',
+                            data: {
+                                labels: studentNamesExam,
+                                datasets: [{
+                                    label: 'Exam Scores',
+                                    data: examScores,
+                                    backgroundColor: 'rgba(255, 99, 132, 0.5)',
+                                    borderColor: 'rgba(255, 99, 132, 1)',
+                                    borderWidth: 1
+                                }]
+                            },
+                            options: {
+                                scales: {
+                                    y: {
+                                        beginAtZero: true
+                                    }
+                                }
+                            }
+                        });
+                    </script>
+            </div>
+            <!-- Assignment Results Table -->    
+            <div class="item-container">
+                <h2>Assignment Results</h2>
+                <div class="table-container">
+                    <table border="1">
+                        <tr>
+                            <th>Student Number</th>
+                            <th>Username</th>
+                            <th>Name</th>
+                            <th>Assignment Title</th>
+                            <th>Subject</th>
+                            <th>Score</th>
+                        </tr>
+                        <?php
+                        $studentNamesAssignment = [];
+                        $assignmentScores = [];
+                        if ($result_assignment_results->num_rows > 0) {
+                            while ($row = $result_assignment_results->fetch_assoc()) {
+                                echo "<tr>";
+                                echo "<td>" . htmlspecialchars($row['student_number']) . "</td>";
+                                echo "<td>" . htmlspecialchars($row['username']) . "</td>";
+                                echo "<td>" . htmlspecialchars($row['name']) . "</td>";
+                                echo "<td>" . htmlspecialchars($row['assignment_title']) . "</td>";
+                                echo "<td>" . htmlspecialchars($row['subject']) . "</td>";
+                                echo "<td>" . htmlspecialchars($row['score']) . "%</td>";
+                                echo "</tr>";
+
+                                $studentNamesAssignment[] = htmlspecialchars($row['name']);
+                                $assignmentScores[] = htmlspecialchars($row['score']);
+                            }
+                        } else {
+                            echo "<tr><td colspan='6'>No assignment results found</td></tr>";
+                        }
+                        $studentNamesAssignmentJson = json_encode($studentNamesAssignment);
+                        $assignmentScoresJson = json_encode($assignmentScores);
+                        ?>
+
+                    </table>
+                </div>
+            </div>      
+            <!-- Create a chart for Assignment -->
+            <div class="item-container">
+                <h3>Performance Chart (Assignment Scores)</h3>
+                    <canvas id="assignmentChart" width="40" height="10"></canvas>
+                    
+                    <script src="./dist/js/dropdown.js"></script>   
+                    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+                    <script>
+                        var studentNamesAssignment = <?php echo $studentNamesAssignmentJson; ?>;
+                        var assignmentScores = <?php echo $assignmentScoresJson; ?>;
+
+                        var ctx = document.getElementById('assignmentChart').getContext('2d');
+                        var chart = new Chart(ctx, {
+                            type: 'bar',
+                            data: {
+                                labels: studentNamesAssignment,
+                                datasets: [{
+                                    label: 'Assignment Scores',
+                                    data: assignmentScores,
+                                    backgroundColor: 'rgba(75, 192, 192, 0.5)',
+                                    borderColor: 'rgba(75, 192, 192, 1)',
+                                    borderWidth: 1
+                                }]
+                            },
+                            options: {
+                                scales: {
+                                    y: {
+                                        beginAtZero: true
+                                    }
+                                }
+                            }
+                        });
+                    </script>
+            </div>
+                    
+            <script>
+            AOS.init();
+            </script>
 
         </main>
     </div>

@@ -73,8 +73,8 @@ $conn->close();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Signup - SkoolTech</title>
-    <link rel="icon" href="./dist/img/skooltech-icon.png">
+    <title>Signup - Academix</title>
+    <link rel="icon" href="./dist/img/aca-icon.png">
     <link rel="stylesheet" href="./dist/scss/main.min.css">
     <style>
         /* Add your CSS here for notifications */
@@ -117,7 +117,7 @@ $conn->close();
                 <div class="signup__left__wrapper">
                     <div class="signup__left--header">
                         <div class="signup__left__img">
-                            <img src="./dist/img/skooltech-logo-black.png" alt="">
+                            <img src="./dist/img/academix logo dark.png" alt="">
                         </div>
                         <div class="signup__left__title">
                             <h2>Sign In</h2>
@@ -127,13 +127,13 @@ $conn->close();
                         <div class="signup__left__details">
                             <form method="post" action="">
                                 <label for="username">Username:</label><br>
-                                <input type="text" id="username" name="username" required><br><br>
+                                <input type="text" id="username" name="username" required placeholder="Enter Username"><br><br>
                                 <label for="identifier">Student Number / Professor ID:</label><br>
-                                <input type="text" id="identifier" name="identifier" required><br><br>
+                                <input type="text" id="identifier" name="identifier" required placeholder="Enter Student Number / Professor ID"><br><br>
                                 <label for="password">Password:</label><br>
-                                <input type="password" id="password" name="password" required><br><br>
+                                <input type="password" id="password" name="password" required placeholder="Enter Password"><br><br>
                                 <label for="name">Name:</label><br>
-                                <input type="text" id="name" name="name" required><br><br>
+                                <input type="text" id="name" name="name" required placeholder="Enter Name"><br><br>
                                 <label for="role">Role:</label><br>
                                 <select id="role" name="role" required>
                                     <option value="student">Student</option>
@@ -152,10 +152,10 @@ $conn->close();
                     <div class="signup__desc__wrapper">
                         <div class="signup__desc__info">
                             <div class="signup__desc__title">
-                                <h2>Create your SkoolTech account and start learning </h2>
+                                <h2>Create your Academix account and start learning </h2>
                             </div>
                             <div class="signup__desc__text">
-                                <p>Sign up now and embark on your educational journey with SkoolTech, where innovation and learning come together.</p>
+                                <p>Sign up now and embark on your educational journey with Academix, where innovation and learning come together.</p>
                             </div>
                         </div>
                         <div class="signup__desc__img">

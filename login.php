@@ -68,9 +68,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - SkoolTech</title>
+    <title>Login - Academix</title>
     <link rel="stylesheet" href="./dist/scss/main.min.css">
-    <link rel="icon" href="./dist/img/skooltech-icon.png">
+    <link rel="icon" href="./dist/img/aca-icon.png">
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.1/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.1/ScrollTrigger.min.js"></script>
@@ -297,6 +297,32 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     transform: translate(100px,100px) rotate(112deg);
   }
 }
+
+.password-container {
+    position: relative;
+    width: 250px;
+  }
+  input[type="password"],
+  input[type="text"] {
+    width: 100%;
+    padding: 10px 40px 10px 10px;
+    font-size: 16px;
+    box-sizing: border-box;
+  }
+  .toggle-eye {
+    position: absolute;
+    top: 50%;
+    right: -50px;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    fill: #555;
+    transition: fill 0.2s ease;
+  }
+  .toggle-eye:hover {
+    fill: #000;
+  }
     </style>
 </head>
 <body>
@@ -320,13 +346,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <div class="login__left__form">
                         <form id="loginForm">
                             <label for="username">Username:</label><br>
-                            <input type="text" id="username" name="username" required><br>
+                            <input type="text" id="username" name="username" required placeholder="Enter Username"><br>
 
                             <label for="password">Password:</label><br>
                             <div class="password-container">
-                                <input type="password" id="password" name="password" class="password-input" required>
-                                <label class="checkbox-container">
-                                </label>
+                                <input type="password" id="password" name="password" class="password-input" required placeholder="Enter Password">
+                                <svg id="eyeIcon" class="toggle-eye" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M12 5c-7 0-10 7-10 7s3 7 10 7 10-7 10-7-3-7-10-7zm0 12a5 5 0 110-10 5 5 0 010 10z"/>
+                                  <circle cx="12" cy="12" r="2.5"/>
+                                </svg>
                             </div>
 
                             <div id="errorMessage" style="color: red; font-size: 14px; margin-top: 10px; display: none;"></div>
@@ -460,6 +488,22 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         animation: shake 0.5s;
     }
 </style>
+
+<script>
+  $(document).ready(function () {
+    // Toggle password visibility
+    $('#eyeIcon').on('click', function () {
+        const passInput = $('#password');
+        if (passInput.attr('type') === 'password') {
+            passInput.attr('type', 'text');
+            $('#eyeIcon').css('fill', '#000'); // Change color when visible
+        } else {
+            passInput.attr('type', 'password');
+            $('#eyeIcon').css('fill', '#555'); // Default color
+        }
+    });
+  });
+</script>
 
 </body>
 </html>

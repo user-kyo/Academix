@@ -202,8 +202,8 @@ if ($notificationResult->num_rows > 0) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Dashboard - SkoolTech</title>
-    <link rel="icon" href="./dist/img/skooltech-icon.png">
+    <title>Student Dashboard - Academix</title>
+    <link rel="icon" href="./dist/img/aca-icon.png">
     <link rel="stylesheet" href="./dist/scss/main.min.css">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
 
@@ -322,11 +322,7 @@ if ($notificationResult->num_rows > 0) {
     <div id="sidenav">
         <div class="sidenav__wrapper">
             <div class="sidenav__img">
-<<<<<<< HEAD
-                <img src="./dist/img/skooltech-logo.png" alt="SkoolTech Logo">
-=======
-                <img src="./dist/img/academix white logo.png" alt="SkoolTech Logo">
->>>>>>> 68086b1 (Roj Push 3/31/25)
+                <img src="./dist/img/academix white logo.png" alt="Academix Logo">
             </div>
             <div class="sidenav-list">
                 <ul>
@@ -359,7 +355,7 @@ if ($notificationResult->num_rows > 0) {
                 <div class="dashboard__banner__text">
                     <!-- <h2>Welcome, <?php echo htmlspecialchars($student['username']); ?>!</h2> -->
                     <h2>Subject Results</h2>
-                    <p>Welcome to SkoolTech, your all-in-one platform for tracking academic performance. View and manage your subject results, monitor progress across assignments, quizzes, and exams, and stay connected with your instructors to achieve your educational goals.</p>
+                    <p>Welcome to Academix, your all-in-one platform for tracking academic performance. View and manage your subject results, monitor progress across assignments, quizzes, and exams, and stay connected with your instructors to achieve your educational goals.</p>
                 </div>
             </div>
         </div>

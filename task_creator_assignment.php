@@ -81,9 +81,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create Assignment</title>
-    <link rel="stylesheet" href="./dist/scss/main.min.css">
+    <link rel="stylesheet" href="./dist/scss/main.css">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
-    <link rel="icon" href="./dist/img/skooltech-icon.png">
+    <link rel="icon" href="./dist/img/aca-icon.png">
 </head>
 <body>
     <div class="grid-container">
@@ -96,7 +96,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         <div id="sidenav">
             <div class="sidenav__wrapper">
                 <div class="sidenav__img">
-                    <img src="./dist/img/skooltech-logo.png" alt="">
+                <img src="./dist/img/academix white logo.png" alt="Academix Logo">
                 </div>
                 <div class="sidenav-list">
                     <ul>
@@ -124,7 +124,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                             </a>
                             <ul class="dropdown-content">
                                 <li><a href="./admin_analysis.php">Analysis</a></li>
-                                <li><a href="./admin_assignments.php">Ass Results</a></li>
+                                <li><a href="./admin_assignments.php">Assignment<br><br>Results</a></li>
                             </ul>
                         </li>
 
@@ -135,39 +135,42 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 </div>
             </div>
         </div>
-
         <main class="assignment-creator">
-            <form method="POST" action="">
-                <div class="form-group">
-                    <label for="assignment_title">Title:</label>
-                    <input type="text" id="assignment_title" name="assignment_title" required>
-                </div>
-                <div class="form-group">
-                    <label for="assignment_description">Description:</label>
-                    <textarea id="assignment_description" name="assignment_description" required></textarea>
-                </div>
-                <div class="form-group">
-                    <label for="due_date">Due Date:</label>
-                    <input type="datetime-local" id="due_date" name="due_date" required>
-                </div>
-                <div class="form-group">
-                    <label for="subject">Subject:</label>
-                    <select id="subject" name="subject" required>
-                        <option value="English">English</option>
-                        <option value="Science">Science</option>
-                        <option value="Math">Math</option>
-                    </select>
-                </div>
-                <div class="button-wrapper">
-                    <button type="submit" id="submit-assignment-btn">Create Assignment</button>
-                </div>
-            </form>
+            <div class="assignment-creator-container">
+                <h2>Create Assignment</h2>
+                <form method="POST" action="" style="border: 3px solid #2962ff;">
+                    <div class="form-group">
+                        <label for="assignment_title">Title:</label>
+                        <input type="text" id="assignment_title" name="assignment_title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="assignment_description">Description:</label>
+                        <textarea id="assignment_description" name="assignment_description" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="due_date">Due Date:</label>
+                        <input type="datetime-local" id="due_date" name="due_date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject:</label>
+                        <select id="subject" name="subject" required>
+                            <option value="English">English</option>
+                            <option value="Science">Science</option>
+                            <option value="Math">Math</option>
+                        </select>
+                    </div>
+                    <div class="button-wrapper">
+                        <button type="submit" id="submit-assignment-btn">Create Assignment</button>
+                    </div>
+                </form>
 
-            <?php if (isset($_GET['status'])): ?>
-                <div class="notification <?php echo htmlspecialchars($_GET['status']); ?>">
-                    <?php echo htmlspecialchars($_GET['message']); ?>
-                </div>
-            <?php endif; ?>
+                <?php if (isset($_GET['status'])): ?>
+                    <div class="notification <?php echo htmlspecialchars($_GET['status']); ?>">
+                        <?php echo htmlspecialchars($_GET['message']); ?>
+                    </div>
+                <?php endif; ?>
+            </div>
+
         </main>
     </div>
 

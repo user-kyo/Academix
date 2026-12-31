@@ -133,9 +133,9 @@ $result = $conn->query($sql);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Assignments</title>
-    <link rel="stylesheet" href="./dist/scss/main.min.css">
+    <link rel="stylesheet" href="./dist/scss/main.css">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
-    <link rel="icon" href="./dist/img/skooltech-icon.png">
+    <link rel="icon" href="./dist/img/aca-icon.png">
     <style>
         /* Add necessary CSS styles here */
         .modal {
@@ -309,7 +309,7 @@ $result = $conn->query($sql);
         <div id="sidenav">
             <div class="sidenav__wrapper">
                 <div class="sidenav__img">
-                    <img src="./dist/img/skooltech-logo.png" alt="SkoolTech Logo">
+                <img src="./dist/img/academix white logo.png" alt="Academix Logo">
                 </div>
                 <div class="sidenav-list">
                     <ul>
@@ -336,7 +336,7 @@ $result = $conn->query($sql);
                             </a>
                             <ul class="dropdown-content">
                                 <li><a href="./admin_analysis.php">Analysis</a></li>
-                                <li><a href="./admin_assignments.php">Ass Results</a></li>
+                                <li><a href="./admin_assignments.php">Ass. Results</a></li>
                             </ul>
                         </li>
                         <li><a href="#"><span class="material-icons-outlined">group</span>Students</a></li>
@@ -347,8 +347,9 @@ $result = $conn->query($sql);
             </div>
         </div>
 
-        <main class="main-container">
-            <h1>Assignment Submissions</h1>
+        <main class="main-container ass-results">
+            <div class="item-container first-m">
+                 <h2>Assignment Submissions</h2>
             <?php if ($feedback_message): ?>
                 <div class="feedback-message">
                     <?php echo htmlspecialchars($feedback_message); ?>
@@ -410,6 +411,8 @@ if ($result && $result->num_rows > 0) {
 
                 </tbody>
             </table>
+            </div>
+           
         </main>
     </div>
 

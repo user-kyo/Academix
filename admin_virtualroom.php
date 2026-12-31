@@ -49,9 +49,9 @@ $roomName = uniqid('room_'); // Generate a unique room name
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Virtual Room - SkoolTech</title>
+    <title>Virtual Room - Academix</title>
     <link rel="stylesheet" href="./dist/scss/main.min.css">
-    <link rel="icon" href="./dist/img/skooltech-icon.png">
+    <link rel="icon" href="./dist/img/aca-icon.png">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
     <style>
         .button-container {
@@ -89,7 +89,7 @@ $roomName = uniqid('room_'); // Generate a unique room name
         <div id="sidenav">
             <div class="sidenav__wrapper">
                 <div class="sidenav__img">
-                    <img src="./dist/img/skooltech-logo.png" alt="">
+                <img src="./dist/img/academix white logo.png" alt="Academix Logo">
                 </div>
                 <div class="sidenav-list">
                     <ul>

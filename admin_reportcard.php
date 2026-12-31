@@ -90,10 +90,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['student_id'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Report Cards - SkoolTech</title>
-    <link rel="stylesheet" href="./dist/scss/main.min.css">
+    <title>Report Cards - Academix</title>
+    <link rel="stylesheet" href="./dist/scss/main.css">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
-    <link rel="icon" href="./dist/img/skooltech-icon.png">
+    <link rel="icon" href="./dist/img/aca-icon.png">
     <style>
         .report-card {
             border: 2px solid #000;
@@ -135,7 +135,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['student_id'])) {
         <div id="sidenav">
             <div class="sidenav__wrapper">
                 <div class="sidenav__img">
-                    <img src="./dist/img/skooltech-logo.png" alt="">
+                <img src="./dist/img/academix white logo.png" alt="Academix Logo">
                 </div>
                 <div class="sidenav-list">
                     <ul>
@@ -163,7 +163,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['student_id'])) {
                             </a>
                             <ul class="dropdown-content">
                                 <li><a href="./admin_analysis.php">Analysis</a></li>
-                                <li><a href="./admin_assignments.php">Ass Results</a></li>
+                                <li><a href="./admin_assignments.php">Ass. Results</a></li>
                             </ul>
                         </li>
 
@@ -200,7 +200,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['student_id'])) {
 
             <?php if (!empty($reportCard['name'])): ?>
             <div class="report-card">
-            <img src="./dist/img/Laguna_College_Logo.png" alt="SkoolTech Logo" style="max-width: 100px;">
+            <img src="./dist/img/Laguna_College_Logo.png" alt="Academix Logo" style="max-width: 100px;">
             <h1>Laguna College</h1>
                 <h3><?php echo htmlspecialchars($reportCard['name']); ?>'s Report Card</h3>                
                 <table>

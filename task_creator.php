@@ -98,9 +98,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create Quiz - SkoolTech</title>
-    <link rel="stylesheet" href="./dist/scss/main.min.css">
-    <link rel="icon" href="./dist/img/skooltech-icon.png">
+    <title>Create Quiz - Academix</title>
+    <link rel="stylesheet" href="./dist/scss/main.css">
+    <link rel="icon" href="./dist/img/aca-icon.png">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
 </head>
 <body>
@@ -115,7 +115,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
         <div id="sidenav" class="sidenav">
             <div class="sidenav__img">
-                <img src="./dist/img/skooltech-logo.png" alt="">
+            <img src="./dist/img/academix white logo.png" alt="Academix Logo">
             </div>
             <div class="sidenav-list">
                 <ul>
@@ -142,7 +142,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                             </a>
                             <ul class="dropdown-content">
                                 <li><a href="./admin_analysis.php">Analysis</a></li>
-                                <li><a href="./admin_assignments.php">Ass Results</a></li>
+                                <li><a href="./admin_assignments.php">Ass. Results</a></li>
                             </ul>
                         </li>
                     <li><a href="./admin_students.php"><span class="material-icons-outlined">group</span>Students</a></li>
@@ -152,69 +152,72 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             </div>
         </div>
 
-        <main class="main-container">
-            <h2>Create Quiz</h2>
-            <form action="task_creator.php" method="POST" id="quiz-form">
-                <div class="quiz_details">
-                    <label for="title">Quiz Title:</label>
-                    <input type="text" name="title" id="title" required><br>
+        <main class="main-container create-quiz">
+            <div class="create-quiz-container">
+                <h2>Create Quiz</h2>
+                <form action="task_creator.php" method="POST" id="quiz-form" >
+                    <div class="quiz_details" style="border: 3px solid #2962ff;">
+                        <label for="title">Quiz Title:</label>
+                        <input type="text" name="title" id="title" required><br>
 
-                    <label for="time_limit">Time Limit:</label>
-                    <select name="time_limit" id="time_limit" required>
-                        <option value="1">1 minute</option>
-                        <option value="5">5 minutes</option>
-                        <option value="10">10 minutes</option>
-                        <option value="15">15 minutes</option>
-                        <option value="20">20 minutes</option>
-                    </select><br>
+                        <label for="time_limit">Time Limit:</label>
+                        <select name="time_limit" id="time_limit" required>
+                            <option value="1">1 minute</option>
+                            <option value="5">5 minutes</option>
+                            <option value="10">10 minutes</option>
+                            <option value="15">15 minutes</option>
+                            <option value="20">20 minutes</option>
+                        </select><br>
 
-                    <label for="date">Deadline Date:</label>
-                    <input type="date" name="date" id="date" required><br>
+                        <label for="date">Deadline Date:</label>
+                        <input type="date" name="date" id="date" required><br>
 
-                    <label for="time">Deadline Time:</label>
-                    <input type="time" name="time" id="time" required><br>
+                        <label for="time">Deadline Time:</label>
+                        <input type="time" name="time" id="time" required><br>
 
-                    <label for="subject">Subject:</label>
-                    <select name="subject" id="subject" required>
-                        <option value="English">English</option>
-                        <option value="Science">Science</option>
-                        <option value="Math">Math</option>
-                    </select><br>
-                </div>
-
-                <div id="questions-container">
-                    <div class="question-form" id="question-form-1">
-                        <h4>Question 1</h4>
-                        <label for="question_text_1">Question Text:</label>
-                        <input type="text" name="questions[1][question_text]" id="question_text_1" required><br>
-                        
-                        <label for="choice_a_1">Choice A:</label>
-                        <input type="text" name="questions[1][choice_a]" id="choice_a_1" required><br>
-
-                        <label for="choice_b_1">Choice B:</label>
-                        <input type="text" name="questions[1][choice_b]" id="choice_b_1" required><br>
-
-                        <label for="choice_c_1">Choice C:</label>
-                        <input type="text" name="questions[1][choice_c]" id="choice_c_1" required><br>
-
-                        <label for="choice_d_1">Choice D:</label>
-                        <input type="text" name="questions[1][choice_d]" id="choice_d_1" required><br>
-
-                        <label for="correct_answer_1">Correct Answer:</label>
-                        <select name="questions[1][correct_answer]" id="correct_answer_1" required>
-                            <option value="A">A</option>
-                            <option value="B">B</option>
-                            <option value="C">C</option>
-                            <option value="D">D</option>
-                        </select><br><br>
+                        <label for="subject">Subject:</label>
+                        <select name="subject" id="subject" required>
+                            <option value="English">English</option>
+                            <option value="Science">Science</option>
+                            <option value="Math">Math</option>
+                        </select><br>
                     </div>
-                </div>
 
-                <div class="button__wrapper">
-                    <a href="#" id="add-question-btn">Add Another Question</a>
-                    <button type="submit" id="submit-quiz-btn">Create Quiz</button>
-                </div>
-            </form>
+                    <div id="questions-container">
+                        <div class="question-form" id="question-form-1">
+                            <h4>Question 1</h4>
+                            <label for="question_text_1">Question Text:</label>
+                            <input type="text" name="questions[1][question_text]" id="question_text_1" required><br>
+                            
+                            <label for="choice_a_1">Choice A:</label>
+                            <input type="text" name="questions[1][choice_a]" id="choice_a_1" required><br>
+
+                            <label for="choice_b_1">Choice B:</label>
+                            <input type="text" name="questions[1][choice_b]" id="choice_b_1" required><br>
+
+                            <label for="choice_c_1">Choice C:</label>
+                            <input type="text" name="questions[1][choice_c]" id="choice_c_1" required><br>
+
+                            <label for="choice_d_1">Choice D:</label>
+                            <input type="text" name="questions[1][choice_d]" id="choice_d_1" required><br>
+
+                            <label for="correct_answer_1">Correct Answer:</label>
+                            <select name="questions[1][correct_answer]" id="correct_answer_1" required>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                            </select><br><br>
+                        </div>
+                    </div>
+
+                    <div class="button__wrapper">
+                        <a href="#" id="add-question-btn">Add Another Question</a>
+                        <button type="submit" id="submit-quiz-btn">Create Quiz</button>
+                    </div>
+                </form>
+            </div>
+
         </main> 
     </div>
 

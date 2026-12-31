@@ -77,8 +77,8 @@ if ($notificationResult->num_rows > 0) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Exam List - SkoolTech</title>
-    <link rel="icon" href="./dist/img/skooltech-icon.png">
+    <title>Exam List - Academix</title>
+    <link rel="icon" href="./dist/img/aca-icon.png">
     <link rel="stylesheet" href="./dist/scss/main.min.css">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
     <style>
@@ -192,7 +192,7 @@ if ($notificationResult->num_rows > 0) {
             <div class="dashboard__banner__wrapper">
                 <div class="dashboard__banner__text">
                     <h2>Exam</h2>
-                    <p>Welcome to SkoolTech's Exam Portal! Prepare for your exams, take them under timed conditions, view your progress, and get detailed results to assess your performance with ease.</p>
+                    <p>Welcome to Academix's Exam Portal! Prepare for your exams, take them under timed conditions, view your progress, and get detailed results to assess your performance with ease.</p>
                 </div>
             </div>
         </div>

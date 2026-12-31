@@ -87,8 +87,8 @@ if ($notificationResult->num_rows > 0) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz List - SkoolTech</title>
-    <link rel="icon" href="./dist/img/skooltech-icon.png">
+    <title>Quiz List - Academix</title>
+    <link rel="icon" href="./dist/img/aca-icon.png">
     <link rel="stylesheet" href="./dist/scss/main.min.css">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
     <style>
@@ -201,7 +201,7 @@ if ($notificationResult->num_rows > 0) {
             <div class="dashboard__banner__wrapper">
                 <div class="dashboard__banner__text">
                     <h2>Quiz</h2>
-                    <p>Welcome to SkoolTech's Quiz Portal! Dive into your quizzes, test your knowledge, track your performance, and receive instant results to help you stay on top of your learning journey.</p>
+                    <p>Welcome to Academix's Quiz Portal! Dive into your quizzes, test your knowledge, track your performance, and receive instant results to help you stay on top of your learning journey.</p>
                 </div>
             </div>
         </div>

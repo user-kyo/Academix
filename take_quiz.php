@@ -154,8 +154,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Take Quiz - SkoolTech</title>
-    <link rel="icon" href="./dist/img/skooltech-icon.png">
+    <title>Take Quiz - Academix</title>
+    <link rel="icon" href="./dist/img/aca-icon.png">
     <link rel="stylesheet" href="./dist/scss/main.min.css">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
     <style>
@@ -326,7 +326,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <div id="sidenav">
         <div class="sidenav__wrapper">
             <div class="sidenav__img">
-                <img src="./dist/img/skooltech-logo.png" alt="">
+            <img src="./dist/img/academix white logo.png" alt="Academix Logo">
             </div>
             <div class="sidenav-list">
                 <ul>
